@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Tips - LIFE IN JADE</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+  *{margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+  body{background:#f7fdf9;}
+  nav{background:#004d33; color:white; display:flex; justify-content:space-between; align-items:center; padding:15px 40px; position:sticky; top:0;}
+  nav .logo{font-weight:700; font-size:1.2rem;} nav .logo span{color:#00e699;}
+  nav ul{list-style:none; display:flex; gap:25px;}
+  nav ul li a{color:white; text-decoration:none; font-size:0.9rem;}
+  nav ul li a:hover, .active{color:#00e699 !important; font-weight:600;}
+
+  .container{max-width:1000px; margin:0 auto; padding:40px 20px;}
+  h1{text-align:center; color:#004d33; margin-bottom:10px;}
+  .subtitle{text-align:center; color:#666; margin-bottom:40px;}
+
+  .tip-card{
+    background:white;
+    border-radius:12px;
+    padding:25px;
+    margin-bottom:25px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.07);
+    border-left:6px solid #00A86B;
+  }
+  .tip-card h2{color:#004d33; margin-bottom:10px;}
+  .tip-card h3{color:#00A86B; font-size:1rem; margin-bottom:10px;}
+  .editable-tip{background:#f9fff9; padding:10px; border:1px dashed #aaa; margin-top:10px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">LIFE IN <span>JADE</span></div>
+  <ul>
+    <li><a href="G1website-HomePage.html">HOME</a></li>
+    <li><a href="G1school-tips.html">SCHOOL TIPS</a></li>
+    <li><a href="G1gallery.html">GALLERY</a></li>
+    <li><a href="G1motivational.html">MOTIVATIONAL NOTES</a></li>
+    <li><a href="G1contacts.html">CONTACT</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <h1>School Tips for Jade</h1>
+  <p class="subtitle">Helpful techniques for our classmates who are struggling</p>
+
+  <div class="tip-card">
+    <h2>1. Feynman Technique</h2>
+    <h3>Best for: Understanding difficult lessons</h3>
+    <div class="editable-tip" contenteditable="false">
+      [USED BY CLASS PRESIDENT HIMSELF] Idea guide: 
+            - Step 1: Choose topic
+            - Step 2: Explain it like you're teaching a kid
+            - Step 3: Find gaps where you got stuck
+            - Step 4: Simplify again
+    </div>
+  </div>
+
+  <div class="tip-card" style="border-left-color:#FF8C00;">
+    <h2>2. Pomodoro Technique</h2>
+    <h3 style="color:#FF8C00;">Best for: Procrastinators / No focus</h3>
+    <div class="editable-tip" contenteditable="false">
+       Idea guide: 
+            - 25 mins study, 5 mins break
+            - After 4 rounds, long break 15-30 mins
+            - Why it works for Jade
+    </div>
+  </div>
+
+  <div class="tip-card" style="border-left-color:#001f5b;">
+    <h2>3. Active Recall</h2>
+    <h3 style="color:#001f5b;">Best for: Exams / Memorization</h3>
+    <div class="editable-tip" contenteditable="false">
+       Idea guide:
+            - Don't just re-read
+            - Close notebook and try to recall
+            - Use flashcards / practice tests
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

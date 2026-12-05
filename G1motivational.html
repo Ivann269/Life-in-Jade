@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motivational Notes - LIFE IN JADE</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Patrick+Hand&display=swap');
+  *{margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+  body{background:#0a2e1f; overflow:hidden; height:100vh; user-select:none;}
+  nav{background:#002618; color:white; display:flex; justify-content:space-between; align-items:center; padding:15px 40px; position:absolute; top:0; width:100%; z-index:1000;}
+  nav .logo{font-weight:700; font-size:1.2rem;} nav .logo span{color:#00e699;}
+  nav ul{list-style:none; display:flex; gap:25px;}
+  nav ul li a{color:white; text-decoration:none; font-size:0.9rem;}
+  .active{color:#00e699 !important;}
+
+  .header{text-align:center; color:white; padding-top:80px; position:relative; z-index:10;}
+  .header h1{font-size:2rem;} .header p{color:#aaffdd; font-size:0.9rem;}
+
+  .music-btn{
+    position:fixed; top:80px; right:20px; z-index:2000;
+    background:#00e699; color:#002618; border:none;
+    padding:12px 20px; border-radius:30px; font-weight:700; cursor:pointer;
+    box-shadow:0 4px 15px rgba(0,230,153,0.4);
+  }
+
+  .container{position:relative; width:100vw; height:calc(100vh - 120px);}
+
+  /* FISH SHAPE */
+  .fish{
+    position:absolute;
+    width:220px; height:90px;
+    cursor:grab;
+    touch-action:none;
+    will-change: left, top;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.3));
+  }
+  .fish-body{
+    width:160px; height:80px;
+    background:white;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    font-family:'Patrick Hand', cursive;
+    font-size:0.95rem;
+    padding:10px 12px;
+    position:relative;
+    z-index:2;
+  }
+  /* Fish tail */
+  .fish::after{
+    content:'';
+    position:absolute;
+    right:48px; top:50%;
+    width:0; height:0;
+    border-left:35px solid white;
+    border-top:18px solid transparent;
+    border-bottom:18px solid transparent;
+    transform:translateY(-50%);
+    z-index:1;
+    filter: brightness(0.9);
+  }
+  /* Fish eye */
+  .fish-body::before{
+    content:'•'; position:absolute; left:18px; top:18px; font-size:22px; line-height:1;
+  }
+
+  .fish.dragging{cursor:grabbing; transform: scale(1.15) rotate(5deg) !important; z-index:999 !important;}
+  .fish.bounce-hit{animation: fishPop 0.3s ease;}
+  @keyframes fishPop {0%{transform:scale(1);} 50%{transform:scale(1.25);} 100%{transform:scale(1);}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">LIFE IN <span>JADE</span></div>
+  <ul>
+    <li><a href="G1website-HomePage.html">HOME</a></li>
+    <li><a href="G1school-tips.html">SCHOOL TIPS</a></li>
+    <li><a href="G1gallery.html">GALLERY</a></li>
+    <li><a href="G1motivational.html">MOTIVATIONAL NOTES</a></li>
+    <li><a href="G1contacts.html">CONTACT</a></li>
+  </ul>
+</nav>
+
+<div class="header">
+  <h1>🐟 Keep Swimming, Jade! 🐟</h1>
+  <p>Drag the fishes • They bounce off each other • Click fish to change quote</p>
+</div>
+<button class="music-btn" id="musicBtn">🎵 Play Cute Music</button>
+
+<div class="container" id="container">
+  <div class="fish"><div class="fish-body" style="background:#fff9c4;">Mistakes = you're learning!</div></div>
+  <div class="fish"><div class="fish-body" style="background:#c8e6c9;">Padayon lang, Jade! Kaya mo!</div></div>
+  <div class="fish"><div class="fish-body" style="background:#ffccbc;">Tuloy lang sa pangarap!</div></div>
+  <div class="fish"><div class="fish-body" style="background:#bbdefb;">Laban lang, kahit mahirap.</div></div>
+  <div class="fish"><div class="fish-body" style="background:#e1bee7;">KAYA MO PA! WAG SUSUKO!</div></div>
+  <div class="fish"><div class="fish-body" style="background:#b2dfdb;">Okay mapagod, wag susuko.</div></div>
+  <div class="fish"><div class="fish-body" style="background:#ffe0b2;">Walang mali sa nagkakamali!</div></div>
+  <div class="fish"><div class="fish-body" style="background:#dcedc8;">Konting tiis na lang, Jade!</div></div>
+  <div class="fish"><div class="fish-body" style="background:#f8bbd0;">Jade Strong - Sabay aangat!</div></div>
+  <div class="fish"><div class="fish-body" style="background:white;">Turn mistakes into lessons!</div></div>
+  <div class="fish"><div class="fish-body" style="background:#fff59d;">Ang galing mo, Jade!</div></div>
+  <div class="fish"><div class="fish-body" style="background:#a5d6a7;">Malayo pa, pero malayo ka na!</div></div>
+  <div class="fish"><div class="fish-body" style="background:#ffcc80;">Pangarap mo yan, wag sukuan!</div></div>
+  <div class="fish"><div class="fish-body" style="background:#80deea;">Okay lang umiyak, tuloy pa rin!</div></div>
+  <div class="fish"><div class="fish-body" style="background:#ce93d8;">Aja! Fighting, Jade!</div></div>
+  <div class="fish"><div class="fish-body" style="background:#aed581;">Bukas ulit, may pag-asa pa!</div></div>
+  <div class="fish"><div class="fish-body" style="background:#ffab91;">Mahal ka ng Jade family!</div></div>
+  <div class="fish"><div class="fish-body" style="background:#90caf9;">Bagsak man, pasado bukas!</div></div>
+  <div class="fish"><div class="fish-body" style="background:#f48fb1;">After rain, may rainbow!</div></div>
+</div>
+
+<script>
+const quotes = [
+  "Padayon! Kaya pa, Jade!", "Tuloy lang sa pangarap!", "Kahit nadapa, bangon ulit!",
+  "Wag kang matakot magkamali.", "Kaya mo yan! Nandito kami!", "Magpahinga ka, pero wag hihinto.",
+  "Ang galing mo! Proud kami!", "Isang subject at a time!", "Walang imposible sa masipag!",
+  "Konting kembot na lang!", "Tiwala lang sa sarili!", "Laban lang, Jade!",
+  "Pangarap mo yan, ipaglaban mo!", "Okay lang umiyak!", "Bukas babawi ka!",
+  "Jade family tayo!", "Kaya mo kahit kinakabahan!", "Small progress is still progress!",
+  "May patutunguhan effort mo!", "Aja! Kaya mo!", "Mahalaga ka, Jade!",
+  "Mistakes are lessons!", "You came far, keep going!", "Progress > Perfection.",
+  "Dream big, Jade!", "Don't let fear stop you!", "Keep going, keep growing!",
+  "Bagsak man ngayon, babawi bukas!", "Capable ka, Jade!", "Sipag lang, aani ka rin!",
+  "Tiyaga lang, malapit ka na!", "Lakas lang ng loob!", "Push mo pa, konti na lang!",
+  "You are enough!", "You got this!", "Your future needs you!", "Expert was once beginner.",
+  "Walang sukuan sa Jade!", "Galingan mo, para sa pangarap!", "Keep swimming, Jade! 🐟"
+];
+
+const fishes = document.querySelectorAll('.fish');
+let data = [];
+fishes.forEach(fish=>{
+  let x=Math.random()*(innerWidth-250), y=Math.random()*(innerHeight-350)+90;
+  data.push({el:fish, x, y, vx:(Math.random()-0.5)*3, vy:(Math.random()-0.5)*2.5, w:220, h:90, dragging:false, lastX:x, lastY:y});
+  fish.style.left=x+'px'; fish.style.top=y+'px';
+  let body=fish.querySelector('.fish-body');
+  body.addEventListener('click', ()=>{ if(!fish.classList.contains('dragging')) body.textContent=quotes[Math.floor(Math.random()*quotes.length)]; });
+
+  let offsetX, offsetY;
+  const start=(e)=>{
+    e.preventDefault();
+    let d=data.find(d=>d.el===fish);
+    d.dragging=true; fish.classList.add('dragging');
+    const cx=e.touches?e.touches[0].clientX:e.clientX, cy=e.touches?e.touches[0].clientY:e.clientY;
+    offsetX=cx-d.x; offsetY=cy-d.y; d.lastX=cx; d.lastY=cy;
+    const move=(ev)=>{
+      const mx=ev.touches?ev.touches[0].clientX:ev.clientX, my=ev.touches?ev.touches[0].clientY:ev.clientY;
+      d.vx=(mx-d.lastX)*0.7; d.vy=(my-d.lastY)*0.7; d.lastX=mx; d.lastY=my;
+      d.x=mx-offsetX; d.y=my-offsetY; fish.style.left=d.x+'px'; fish.style.top=d.y+'px';
+    };
+    const end=()=>{
+      d.dragging=false; fish.classList.remove('dragging');
+      if(Math.abs(d.vx)<0.5) d.vx=(Math.random()-0.5)*4;
+      if(Math.abs(d.vy)<0.5) d.vy=(Math.random()-0.5)*4;
+      window.removeEventListener('mousemove',move); window.removeEventListener('mouseup',end);
+      window.removeEventListener('touchmove',move); window.removeEventListener('touchend',end);
+    };
+    window.addEventListener('mousemove',move); window.addEventListener('mouseup',end);
+    window.addEventListener('touchmove',move,{passive:false}); window.addEventListener('touchend',end);
+  };
+  fish.addEventListener('mousedown',start); fish.addEventListener('touchstart',start,{passive:false});
+});
+
+function check(a,b){return a.x<b.x+b.w && a.x+a.w>b.x && a.y<b.y+b.h && a.y+a.h>b.y;}
+function animate(){
+  for(let i=0;i<data.length;i++){
+    let d=data[i]; if(d.dragging) continue;
+    d.x+=d.vx; d.y+=d.vy; d.vx*=0.998; d.vy*=0.998;
+    if(d.x<=0||d.x>=innerWidth-d.w){d.vx*=-1; d.x=Math.max(0,Math.min(d.x,innerWidth-d.w)); d.el.classList.add('bounce-hit'); setTimeout(()=>d.el.classList.remove('bounce-hit'),300);}
+    if(d.y<=80||d.y>=innerHeight-d.h){d.vy*=-1; d.y=Math.max(80,Math.min(d.y,innerHeight-d.h)); d.el.classList.add('bounce-hit'); setTimeout(()=>d.el.classList.remove('bounce-hit'),300);}
+    for(let j=i+1;j<data.length;j++){
+      let o=data[j]; if(o.dragging) continue;
+      if(check(d,o)){ [d.vx,o.vx]=[o.vx,d.vx]; [d.vy,o.vy]=[o.vy,d.vy]; d.x+=d.vx*2; d.y+=d.vy*2; o.x+=o.vx*2; o.y+=o.vy*2; d.el.classList.add('bounce-hit'); o.el.classList.add('bounce-hit'); setTimeout(()=>{d.el.classList.remove('bounce-hit'); o.el.classList.remove('bounce-hit');},300); }
+    }
+    d.el.style.left=d.x+'px'; d.el.style.top=d.y+'px';
+  }
+  requestAnimationFrame(animate);
+}
+animate();
+setInterval(()=>{ let r=data[Math.floor(Math.random()*data.length)]; if(!r.dragging){ r.el.querySelector('.fish-body').textContent=quotes[Math.floor(Math.random()*quotes.length)]; } },2200);
+
+// CUTE MUSIC - FIXED AND VISIBLE
+let audioCtx, isPlaying=false, intervalId, noteIndex=0;
+const melody = [262,330,392,523,392,330,262,294,349,440,523,440,392,330];
+const btn = document.getElementById('musicBtn');
+function playTone(freq, dur){
+  if(!audioCtx) return;
+  const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+  osc.type='sine'; osc.frequency.value=freq;
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  gain.gain.setValueAtTime(0,audioCtx.currentTime);
+  gain.gain.linearRampToValueAtTime(0.18,audioCtx.currentTime+0.05);
+  gain.gain.exponentialRampToValueAtTime(0.01,audioCtx.currentTime+dur);
+  osc.start(); osc.stop(audioCtx.currentTime+dur);
+}
+btn.addEventListener('click', ()=>{
+  if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(!isPlaying){
+    isPlaying=true; btn.textContent='⏸️ Pause Music'; btn.style.background='#ff8fab';
+    intervalId=setInterval(()=>{ playTone(melody[noteIndex%melody.length],0.7); noteIndex++; },500);
+  }else{
+    isPlaying=false; btn.textContent='🎵 Play Cute Music'; btn.style.background='#00e699';
+    clearInterval(intervalId);
+  }
+});
+</script>
+</body>
+</html>

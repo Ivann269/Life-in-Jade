@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIFE IN JADE: More Than Just a Section</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+  *{margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+  body{background:#f7fdf9; color:#333;}
+  
+  /* NAVIGATION BAR */
+  nav{
+    background:#004d33;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    position:sticky; top:0; z-index:100;
+  }
+  nav .logo{font-weight:700; font-size:1.2rem; letter-spacing:1px;}
+  nav .logo span{color:#00e699;}
+  nav ul{list-style:none; display:flex; gap:25px;}
+  nav ul li a{color:white; text-decoration:none; font-size:0.9rem;}
+  nav ul li a:hover{color:#00e699;}
+
+  /* MAIN CONTENT */
+  .container{max-width:1100px; margin:0 auto; padding:40px 20px;}
+  .header-title{text-align:center; margin-bottom:30px;}
+  .header-title h1{font-size:2.2rem; color:#004d33;}
+  .header-title p{color:#666;}
+
+  /* Editable Text Box Template */
+  .info-box{
+    background:white;
+    border-left:6px solid #00A86B;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.05);
+    margin-bottom:40px;
+  }
+  .info-box h3{color:#00A86B; margin-bottom:10px;}
+  .editable{background:#ffffe0; padding:5px; border:1px dashed #aaa;}
+
+  /* TABLES */
+  table{width:100%; border-collapse:collapse; background:white; box-shadow:0 4px 15px rgba(0,0,0,0.07); border-radius:8px; overflow:hidden;}
+  th, td{border:1px solid #ddd; padding:12px; text-align:left;}
+  td{height:42px;}
+  .td-editable{color:#888; font-style:italic;}
+
+  .table1-wrapper{display:flex; justify-content:center; margin-bottom:50px;}
+  .table1-wrapper table{max-width:700px;}
+  .jade-head{background:#00A86B; color:white; text-align:center;}
+
+  .bottom-tables{display:flex; gap:30px; justify-content:center; flex-wrap:wrap; margin-bottom:50px;}
+  .bottom-tables .table-card{flex:1; min-width:300px; max-width:500px;}
+  .orange-head{background:#FF8C00; color:white; text-align:center;}
+  .navy-head{background:#001f5b; color:white; text-align:center;}
+
+  /* IMAGE TEMPLATE - Adjusted to 676x250 */
+  .image-section{text-align:center; margin-top:40px; display:flex; flex-direction:column; align-items:center;}
+  .image-placeholder{
+    width:676px;
+    height:250px;
+    max-width:100%;
+    background:#e0e0e0;
+    border:2px dashed #999;
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto;
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .image-placeholder img{
+    width:676px;
+    height:250px;
+    object-fit:cover;
+    display:block;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">LIFE IN <span>JADE</span></div>
+  <ul>
+    <li><a href="G1website-HomePage.html">HOME</a></li>
+    <li><a href="G1school-tips.html">SCHOOL TIPS</a></li>
+    <li><a href="G1gallery.html">GALLERY</a></li>
+    <li><a href="G1motivational.html">MOTIVATIONAL NOTES</a></li>
+    <li><a href="G1contacts.html">CONTACT</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <div class="header-title">
+    <h1>LIFE IN JADE: More Than Just a Section</h1>
+    <p>A Virtual Diary Made by Students, For Students</p>
+  </div>
+
+  <div class="info-box">
+    <h3>About Our Section - JADE</h3>
+    <p class="editable" contenteditable="false">
+      A Loud yet Fun class filled with students who adore gaining fun and memorable moments, while striving to survive throughout their
+	 Grade 10 academic Journey. 38 Students mixed by Intelligence, beauty, naughtiness, and YOLO Mindsets sharing
+	 the goal to Graduate with memories and lessons they can carry on to their Journey.
+    </p>
+  </div>
+
+  <div class="table1-wrapper">
+    <table>
+      <tr>
+        <th class="jade-head">SUBJECT</th>
+        <th class="jade-head">TASKS TO DO</th>
+      </tr>
+      <tr><td class="td-editable" contenteditable="false">ESP / Values Education</td><td contenteditable="false">Accomplish Missing Activities</td></tr>
+      <tr><td contenteditable="false">MAPEH (Music, Arts, Physical Education, and Health)</td><td contenteditable="false">Accomplish Missing Activities</td></tr>
+      <tr><td contenteditable="false">FILIPINO</td><td contenteditable="false">Accomplish Missing Activities</td></tr>
+      <tr><td contenteditable="false">TLE / Technology and Livelihood Education</td><td contenteditable="false">Accomplish Missing Activities & Group Website PETA</td></tr>
+      <tr><td contenteditable="false">AP / ARALING PANLIPUNAN</td><td contenteditable="false">Accomplish Missing Activities</td></tr>
+      <tr><td contenteditable="false">MATHEMATICS</td><td contenteditable="false">Accomplish Missing Activities</td></tr>
+      <tr><td contenteditable="false">ENGLISH</td><td contenteditable="false">Accomplish Missing Activities</td></tr>
+      <tr><td contenteditable="false">SCIENCE</td><td contenteditable="false">Accomplish Missing Activities</td></tr>
+    </table>
+  </div>
+
+  <div class="bottom-tables">
+    <div class="table-card">
+      <table>
+        <tr><th class="orange-head">TERM 2</th></tr>
+        <tr><td contenteditable="false">DECEMBER 3-4: "Term 2 Examinations"</td></tr>
+        <tr><td contenteditable="false">DECEMBER 7-18: "End of Term Block"</td></tr>
+        <tr><td contenteditable="false">DECEMBER 15: "PTA Meeting & Card Distribution"</td></tr>
+        <tr><td contenteditable="false">DECEMBER 16: "Year-End Activity/Party"</td></tr>
+        <tr><td contenteditable="false">DECEMBER 17-18: "Wellness Break for Learners and INSET for Teachers"</td></tr>
+        <tr><td contenteditable="false">DECEMBER 18: "END OF TERM 2"</td></tr>
+      </table>
+    </div>
+
+    <div class="table-card">
+      <table>
+        <tr><th class="navy-head">TERM 3</th></tr>
+        <tr><td contenteditable="false">JANUARY 4: "Start of Term 3"</td></tr>
+        <tr><td contenteditable="false">JANUARY 25: "First Summative Test"</td></tr>
+        <tr><td contenteditable="false">FEBRUARY 15: "Secong Summative Test"</td></tr>
+        <tr><td contenteditable="false">MARCH 15-16: "Term 3 Examination (Moving Up/Graduation)"</td></tr>
+        <tr><td contenteditable="false">MARCH 22-23: "Term 3 Examination (Other Grade Levels)"</td></tr>
+        <tr><td contenteditable="false">APRIL 5-7: "END OF SCHOOL YEAR (EOSY) RIGHTS"</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="image-section">
+    <div class="image-placeholder">
+  <img src="CLASS-SCHEDULE.jfif">
+</div>
+    <p class="caption" contenteditable="false">10-JADE CLASS TIME SCHEDULE</p>
+  </div>
+
+</div>
+
+</body>
+</html>

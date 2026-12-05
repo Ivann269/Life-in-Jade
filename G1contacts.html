@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacts & Freedom Wall - LIFE IN JADE</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Patrick+Hand&display=swap');
+  *{margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+  body{background:#f7fdf9;}
+  nav{background:#004d33; color:white; display:flex; justify-content:space-between; align-items:center; padding:15px 40px; position:sticky; top:0; z-index:100;}
+  nav .logo{font-weight:700; font-size:1.2rem;} nav .logo span{color:#00e699;}
+  nav ul{list-style:none; display:flex; gap:25px;}
+  nav ul li a{color:white; text-decoration:none; font-size:0.9rem;}
+  nav ul li a:hover{color:#00e699;}
+  .active{color:#00e699 !important; font-weight:600;}
+  .container{max-width:900px; margin:0 auto; padding:30px 20px; display:grid; grid-template-columns: 1fr 1.2fr; gap:30px;}
+  h1{grid-column:1 / -1; text-align:center; color:#004d33; margin-bottom:10px;}
+  .contact-box{background:white; border-radius:12px; padding:25px; box-shadow:0 4px 15px rgba(0,0,0,0.07); height:fit-content; border-left:6px solid #00A86B;}
+  .contact-box h2{color:#004d33; margin-bottom:15px;}
+  .contact-item{margin:12px 0; padding:12px; background:#f0fff4; border-radius:8px;}
+  .contact-item b{color:#004d33;}
+  .contact-item a{color:#00A86B; text-decoration:none; font-weight:600;}
+  .president-badge{background:#FFD700; color:#004d33; padding:2px 8px; border-radius:10px; font-size:0.7rem; font-weight:700;}
+  .wall-box{background:white; border-radius:12px; padding:25px; box-shadow:0 4px 15px rgba(0,0,0,0.07);}
+  .wall-box h2{color:#004d33;}
+  .wall-subtitle{font-size:0.85rem; color:#888; margin-bottom:15px;}
+  input, textarea{width:100%; padding:10px; margin:8px 0; border:1.5px solid #ccc; border-radius:8px; font-family:'Poppins';}
+  textarea{resize:none; height:90px;}
+  .anon-row{display:flex; align-items:center; gap:8px; margin:5px 0; font-size:0.9rem;}
+  .post-btn{background:#00A86B; color:white; border:none; padding:12px; width:100%; border-radius:8px; font-weight:700; cursor:pointer; margin-top:10px;}
+  .post-btn:hover{background:#004d33;}
+  #wallMessages{margin-top:20px; max-height:450px; overflow-y:auto;}
+  .message-card{background:#fffef5; border:1px solid #eee; border-left:4px solid #00e699; padding:12px 15px; border-radius:8px; margin-bottom:12px; animation: popIn 0.3s ease;}
+  @keyframes popIn{from{transform:scale(0.9); opacity:0;} to{transform:scale(1); opacity:1;}}
+  .message-card b{color:#004d33;}
+  .message-card .time{font-size:0.7rem; color:#999; display:block; margin-top:4px; font-family:'Patrick Hand', cursive;}
+  @media(max-width:800px){.container{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">LIFE IN <span>JADE</span></div>
+  <ul>
+    <li><a href="G1website-HomePage.html">HOME</a></li>
+    <li><a href="G1school-tips.html">SCHOOL TIPS</a></li>
+    <li><a href="G1gallery.html">GALLERY</a></li>
+    <li><a href="G1motivational.html">MOTIVATIONAL NOTES</a></li>
+    <li><a href="G1contacts.html" class="active">CONTACT</a></li>
+  </ul>
+</nav>
+
+<h1 style="text-align:center; margin-top:30px; color:#004d33;">Members & Freedom Wall</h1>
+
+<div class="container">
+  <div class="contact-box">
+    <h2>Contact Us</h2>
+    <p style="font-size:0.85rem; color:#666; margin-bottom:15px;">For concerns about Jade section</p>
+    <div class="contact-item" style="border:2px solid #FFD700; background:#fffbe6;">
+      <b>President <span class="president-badge">PRESIDENT</span></b><br>
+      Ivan Matteo Arcaya<br>
+      <b>Gmail:</b> <a href="mailto:arcayaivangr.6@gmail.com">arcayaivangr.6@gmail.com</a><br>
+      <b>Facebook:</b> <a href="https://facebook.com/Ivan Matteo Arcaya" target="_blank">Ivan Matteo Arcaya</a>
+    </div>
+    <p style="margin-top:20px; font-size:0.8rem; color:#888;">Tip: If both links dont work, try using our freedom wall for suggestions!.</p>
+  </div>
+
+  <div class="wall-box">
+    <h2>JADE Freedom Wall</h2>
+    <p class="wall-subtitle">Post anything for Jade! Posts auto-delete after 48 hours. 🕒</p>
+    <input type="text" id="nameInput" placeholder="Your Name (optional)">
+    <div class="anon-row"><input type="checkbox" id="anonCheck" style="width:auto;"> <label for="anonCheck">Post as Anonymous</label></div>
+    <textarea id="msgInput" placeholder="Write your message for Jade..."></textarea>
+    <button class="post-btn" onclick="postMessage()">Post to Wall →</button>
+    <div id="wallMessages"></div>
+  </div>
+</div>
+
+<script>
+var wall = document.getElementById("wallMessages");
+var nameInput = document.getElementById("nameInput");
+var anonCheck = document.getElementById("anonCheck");
+var msgInput = document.getElementById("msgInput");
+
+anonCheck.addEventListener('change', function(){
+  nameInput.disabled = this.checked;
+  if(this.checked){ nameInput.value=""; nameInput.placeholder="Posting as Anonymous"; }
+  else{ nameInput.placeholder="Your Name (optional)"; }
+});
+
+function getMessages(){
+  var all = JSON.parse(localStorage.getItem("jadeWall") || "[]");
+  var now = Date.now();
+  var valid = all.filter(function(m){ return (now - m.time) < 48*60*60*1000; });
+  if(valid.length !== all.length){ localStorage.setItem("jadeWall", JSON.stringify(valid)); }
+  return valid;
+}
+
+function renderWall(){
+  var messages = getMessages();
+  wall.innerHTML = '';
+  var welcome = document.createElement("div");
+  welcome.className = "message-card";
+  welcome.innerHTML = '<b>Ivan Arcaya:</b> Leave us a note for improvements! <span class="time">📌 Pinned message</span>';
+  wall.appendChild(welcome);
+
+  if(messages.length === 0){
+    var empty = document.createElement("div");
+    empty.style.textAlign="center"; empty.style.color="#aaa"; empty.style.marginTop="20px"; empty.style.fontSize="0.9rem";
+    empty.textContent = "No messages yet. Be the first to post!";
+    wall.appendChild(empty);
+  }
+
+  messages.forEach(function(item){
+    var card = document.createElement("div");
+    card.className = "message-card";
+    var b = document.createElement("b");
+    b.textContent = (item.name || "Anonymous") + ": ";
+    var text = document.createTextNode(item.msg);
+    var time = document.createElement("span");
+    time.className = "time";
+    var hoursLeft = 48 - Math.floor((Date.now() - item.time)/3600000);
+    time.textContent = "⏰ " + (hoursLeft <=0 ? "deleting..." : hoursLeft + "h left • " + new Date(item.time).toLocaleTimeString());
+    card.appendChild(b); card.appendChild(text); card.appendChild(time);
+    wall.insertBefore(card, wall.children[1]);
+  });
+}
+
+function postMessage(){
+  var msg = msgInput.value.trim();
+  if(!msg){ alert("Write a message first!"); return; }
+  if(msg.length > 300){ alert("Max 300 characters only!"); return; }
+  var name = anonCheck.checked ? "Anonymous" : (nameInput.value.trim() || "Anonymous");
+  var all = getMessages();
+  all.push({ name: name, msg: msg, time: Date.now() });
+  localStorage.setItem("jadeWall", JSON.stringify(all));
+  msgInput.value = "";
+  renderWall();
+}
+
+renderWall();
+setInterval(renderWall, 60000);
+</script>
+
+</body>
+</html>

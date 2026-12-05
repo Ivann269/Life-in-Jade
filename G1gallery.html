@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery - LIFE IN JADE</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+  *{margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+  body{background:#f7fdf9;}
+  nav{background:#004d33; color:white; display:flex; justify-content:space-between; align-items:center; padding:15px 40px; position:sticky; top:0; z-index:100;}
+  nav .logo{font-weight:700; font-size:1.2rem;} nav .logo span{color:#00e699;}
+  nav ul{list-style:none; display:flex; gap:25px;}
+  nav ul li a{color:white; text-decoration:none; font-size:0.9rem;}
+  nav ul li a:hover, .active{color:#00e699 !important; font-weight:600;}
+
+  .container{max-width:1000px; margin:0 auto; padding:40px 20px;}
+  h1{text-align:center; color:#004d33; margin-bottom:10px;}
+  .subtitle{text-align:center; color:#666; margin-bottom:40px;}
+
+  .gallery-card{
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:35px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.07);
+    text-align:center;
+  }
+  .gallery-card h2{color:#00A86B; margin-bottom:5px;}
+  .gallery-card .event-date{color:#888; font-size:0.85rem; margin-bottom:15px;}
+
+  .image-box{
+    width:676px;
+    height:250px;
+    max-width:100%;
+    background:#e0e0e0;
+    border:2px dashed #999;
+    margin:0 auto;
+    border-radius:10px;
+    overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .image-box img{width:676px; height:250px; object-fit:cover; display:block;}
+
+  .description{
+    margin-top:15px;
+    background:#f9fff9;
+    padding:12px;
+    border:1px dashed #aaa;
+    text-align:left;
+    border-radius:6px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">LIFE IN <span>JADE</span></div>
+  <ul>
+    <li><a href="G1website-HomePage.html">HOME</a></li>
+    <li><a href="G1school-tips.html">SCHOOL TIPS</a></li>
+    <li><a href="G1gallery.html">GALLERY</a></li>
+    <li><a href="G1motivational.html">MOTIVATIONAL NOTES</a></li>
+    <li><a href="G1contacts.html">CONTACT</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <h1>JADE Gallery</h1>
+  <p class="subtitle">3 Important Events That Define Us</p>
+
+  <div class="gallery-card">
+    <h2 contenteditable="false">ESP GROUP BLINDFOLD ACTIVITY</h2>
+    <p class="event-date" contenteditable="false">July 31, 2026</p>
+    <div class="image-box"><div class="image-box">
+  <img src="Gallery1.jpg">
+      
+    </div>
+    <div class="description" contenteditable="false">
+      Our first section wide bonding via blindfold teamwork turned comedy by our lovely Adviser! Memorable laughs and a 
+	  great way to start our day due to this being our first subject of the day.
+    </div>
+  </div>
+
+  <div class="gallery-card" style="border-top:4px solid #FF8C00;">
+    <h2 contenteditable="false" style="color:#FF8C00;">Before Zumba Performance</h2>
+    <p class="event-date" contenteditable="false">November 27, 2026</p>
+    <div class="image-box">
+  <img src="Gallery2.jfif" >
+      
+    </div>
+    <div class="description" contenteditable="false">
+      Whole classroom nervous and stressed out about deadline after deadline activities and 
+	  the big performance after weeks of after class practices.
+    </div>
+  </div>
+
+  <div class="gallery-card" style="border-top:4px solid #001f5b;">
+    <h2 contenteditable="false" style="color:#001f5b;">After Zumba Performance</h2>
+    <p class="event-date" contenteditable="false">November 27, 2026</p>
+    <div class="image-box">
+  <img src="Gallery3.jfif">
+      
+    </div>
+    <div class="description" contenteditable="false">
+      Jade's first section-wide achievement! Gaining Second Runner up for the competition as their
+	  hardwork, sacrifices, and efforts finally paying of.
+	  Not to mention, one PETA down! Few More to go before Christmas!
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
